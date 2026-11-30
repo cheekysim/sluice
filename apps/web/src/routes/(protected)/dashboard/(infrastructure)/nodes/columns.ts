@@ -38,8 +38,7 @@ export const createColumns = (canWrite: boolean) =>
 			? [
 					columnHelper.display({
 						id: 'actions',
-						header: 'Actions',
-						cell: ({ row }) => renderComponent(NodeActions, { agent: row.original }),
+						cell: ({ row }) => renderComponent(NodeActions, { agent: row.original, id: row.original.agentId }),
 						meta: { align: 'right' as const }
 					})
 				]
