@@ -22,7 +22,6 @@
   "dependencies": {
     "@sluice/core": "workspace:*",
     "@sluice/provider-nginx": "workspace:*",
-    "@sluice/provider-pterodactyl": "workspace:*",
     "nats": "^2.29.3",
     "zod": "^4.6.7"
   },

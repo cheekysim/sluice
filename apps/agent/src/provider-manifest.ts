@@ -6,10 +6,6 @@ const modules = [
   {
     "name": "@sluice/provider-nginx",
     "path": "../../../packages/providers/nginx/src/index.ts"
-  },
-  {
-    "name": "@sluice/provider-pterodactyl",
-    "path": "../../../packages/providers/pterodactyl/src/index.ts"
   }
 ] as const;
 export const definitions: ProviderDefinition[] = [];

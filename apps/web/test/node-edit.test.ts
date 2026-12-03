@@ -31,7 +31,6 @@ const state: {
 	providerSchemas: advertised,
 	providers: {
 		nginx: { enabled: true, config: {} },
-		pterodactyl: { enabled: false, config: { apiKey: 'secret-value' } }
 	}
 };
 Object.assign(globalThis, { nodeEditTestState: state });

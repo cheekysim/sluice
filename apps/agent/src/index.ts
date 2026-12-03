@@ -24,6 +24,7 @@ let registry = createProviderRegistry(
 // NATS
 const nc = await connect({
   servers: process.env.NATS_URL || "nats://nats:4222",
+  token: process.env.NATS_TOKEN,
 });
 const js = nc.jetstream();
 const jsm = await nc.jetstreamManager();

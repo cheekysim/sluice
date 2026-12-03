@@ -4,7 +4,7 @@ import { env } from '$env/dynamic/private';
 let ncPromise: Promise<NatsConnection> | undefined;
 
 export const getNats = () => {
-	ncPromise ??= connect({ servers: env.NATS_URL ?? 'nats://nats:4222' }).catch((error) => {
+	ncPromise ??= connect({ servers: env.NATS_URL ?? 'nats://nats:4222', token: env.NATS_TOKEN }).catch((error) => {
 		ncPromise = undefined;
 		throw error;
 	});

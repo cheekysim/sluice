@@ -28,6 +28,7 @@
 	<TrashIcon class="text-destructive" />
 </Button>
 
+<!-- TODO: Remove row from datatable when deleted -->
 <AlertDelete bind:open={deleteDialogOpen} {id} title="Delete Node?" action="?/deleteNode">
 	This will permanently delete this node. View <a href={resolve('/dashboard/settings')}>Settings</a>
 	to manage any related data.

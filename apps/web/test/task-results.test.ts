@@ -16,7 +16,7 @@ const server = await createServer({
 			},
 			load(id) {
 				if (id === '\0test-env')
-					return `export const env = { NATS_URL: ${JSON.stringify(process.env.NATS_TEST_URL)} };`;
+					return `export const env = { NATS_URL: ${JSON.stringify(process.env.NATS_TEST_URL)}, NATS_TOKEN: ${JSON.stringify(process.env.NATS_TEST_TOKEN)} };`;
 			}
 		}
 	]

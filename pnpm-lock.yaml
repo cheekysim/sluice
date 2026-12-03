@@ -178,9 +178,6 @@ importers:
       '@sluice/provider-nginx':
         specifier: workspace:*
         version: link:../../packages/providers/nginx
-      '@sluice/provider-pterodactyl':
-        specifier: workspace:*
-        version: link:../../packages/providers/pterodactyl
       nats:
         specifier: ^2.29.3
         version: 2.29.3
@@ -404,15 +401,6 @@ importers:
       execa:
         specifier: ^10.2.1
         version: 10.2.1
-
-  packages/providers/pterodactyl:
-    dependencies:
-      '@sluice/core':
-        specifier: workspace:*
-        version: link:../../core
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
 
 packages:
 

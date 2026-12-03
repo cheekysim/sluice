@@ -13,6 +13,7 @@ services:
       PGPASSWORD: sluice
       PGDATABASE: sluice
       NATS_URL: nats://nats:4222
+      NATS_TOKEN: ${NATS_TOKEN:-sluice-nats-test-token}
       AGENT_CONFIG_PATH: /workspaces/sluice/apps/agent/config/agent.json
     depends_on:
       db:
@@ -40,6 +41,8 @@ services:
   nats:
     image: nats:alpine
     restart: unless-stopped
+    environment:
+      NATS_TOKEN: ${NATS_TOKEN:-sluice-nats-test-token}
     ports:
       - "4222:4222"
       - "8222:8222"

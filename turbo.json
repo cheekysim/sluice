@@ -1,5 +1,8 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": [
+    "NATS_TOKEN"
+  ],
   "tasks": {
     "build": {
       "dependsOn": [

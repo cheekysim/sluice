@@ -24,6 +24,9 @@ export const actions = {
 
 		await locals.db.delete(agent).where(eq(agent.agentId, id));
 
-		return { success: true };
+		const nodes = await locals.db.query.agent.findMany({
+			columns: { agentId: true, agentName: true, agentIP: true, agentVersion: true }
+		});
+		return { success: true, nodes };
 	}
 } satisfies Actions;
