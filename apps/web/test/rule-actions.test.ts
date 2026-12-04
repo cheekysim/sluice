@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
-import { after, test } from 'node:test';
+import { after, beforeEach, test } from 'node:test';
 import { createServer } from 'vite';
 
 const state: { saved?: Record<string, unknown> } = {};
@@ -31,6 +31,9 @@ const server = await createServer({
 	]
 });
 after(() => server.close());
+beforeEach(() => {
+	state.saved = undefined;
+});
 const { actions } = await server.ssrLoadModule('/src/routes/(protected)/dashboard/+page.server.ts');
 const nodes = [
 	{
@@ -75,7 +78,6 @@ const request = (entries: [string, string][]) =>
 	});
 
 test('allows an advertised provider when creating a rule', async () => {
-	state.saved = undefined;
 	const result = await actions.saveRule({
 		locals,
 		request: request([
