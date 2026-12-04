@@ -12,7 +12,9 @@
 				"esbenp.prettier-vscode",
 				"svelte.svelte-vscode",
 				"christian-kohler.path-intellisense",
-				"Selemondev.vscode-shadcn-svelte"
+				"Selemondev.vscode-shadcn-svelte",
+				"streetsidesoftware.code-spell-checker",
+				"streetsidesoftware.code-spell-checker-british-english"
 			]
 		}
 	},
