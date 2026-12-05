@@ -14,12 +14,16 @@
 				"christian-kohler.path-intellisense",
 				"Selemondev.vscode-shadcn-svelte",
 				"streetsidesoftware.code-spell-checker",
-				"streetsidesoftware.code-spell-checker-british-english"
+				"streetsidesoftware.code-spell-checker-british-english",
+				"ms-playwright.playwright"
 			]
 		}
 	},
 	"features": {
-		"ghcr.io/devcontainer-config/features/dot-config:5": {}
+		"ghcr.io/devcontainer-config/features/dot-config:5": {},
+		"ghcr.io/schlich/devcontainer-features/playwright": {
+			"installBrowsers": "all"
+		}
 	},
 	"forwardPorts": [
 		5173,

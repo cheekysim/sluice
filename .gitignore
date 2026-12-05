@@ -149,3 +149,12 @@ vite.config.ts.timestamp-*
 .turbo
 apps/web/drizzle
 apps/agent/config/agent.json
+
+.syncthing.*.tmp
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

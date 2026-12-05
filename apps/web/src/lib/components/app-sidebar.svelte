@@ -19,6 +19,7 @@
 	type NavItem = {
 		title: string;
 		url: Pathname;
+		testId: string;
 		icon?: typeof DashboardIcon;
 		permission?: string;
 	};
@@ -26,7 +27,9 @@
 
 	const sections: NavSection[] = [
 		{
-			items: [{ title: 'Dashboard', url: '/dashboard', icon: DashboardIcon }]
+			items: [
+				{ title: 'Dashboard', url: '/dashboard', testId: 'nav-dashboard', icon: DashboardIcon }
+			]
 		},
 		{
 			label: 'Infrastructure',
@@ -40,6 +43,7 @@
 				{
 					title: 'Nodes',
 					url: '/dashboard/nodes',
+					testId: 'nav-nodes',
 					icon: ServerIcon,
 					permission: 'nodes.read'
 				}
@@ -57,18 +61,21 @@
 				{
 					title: 'Users',
 					url: '/dashboard/users',
+					testId: 'nav-users',
 					icon: UsersIcon,
 					permission: 'users.manage'
 				},
 				{
 					title: 'Roles',
 					url: '/dashboard/roles',
+					testId: 'nav-roles',
 					icon: ShieldIcon,
 					permission: 'roles.manage'
 				},
 				{
 					title: 'Invites',
 					url: '/dashboard/invites',
+					testId: 'nav-invites',
 					icon: MailIcon,
 					permission: 'users.manage'
 				}
@@ -77,7 +84,14 @@
 		{
 			// Pinned to the bottom of the sidebar content, like dashboard-01's secondary nav.
 			class: 'mt-auto',
-			items: [{ title: 'Settings', url: '/dashboard/settings', icon: SettingsIcon }]
+			items: [
+				{
+					title: 'Settings',
+					url: '/dashboard/settings',
+					testId: 'nav-settings',
+					icon: SettingsIcon
+				}
+			]
 		}
 	];
 
@@ -127,7 +141,7 @@
 									tooltipContent={item.title}
 								>
 									{#snippet child({ props })}
-										<a href={resolve(item.url)} {...props}>
+										<a href={resolve(item.url)} data-pw={item.testId} {...props}>
 											{#if item.icon}<item.icon />{/if}
 											<span>{item.title}</span>
 										</a>
