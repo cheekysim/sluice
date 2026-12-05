@@ -39,6 +39,9 @@ jobs:
       - name: Check
         run: pnpm turbo run check
 
+      - name: Test
+        run: pnpm turbo run test
+
       # SvelteKit loads the server code during the build, so these must be set.
       # They are placeholders: the build does not connect to a database.
       # Loose env mode lets turbo pass them through to the build.
