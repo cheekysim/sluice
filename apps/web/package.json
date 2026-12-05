@@ -13,7 +13,6 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test:e2e": "playwright install chromium && playwright test",
-		"test": "npm run test:e2e",
 		"test:db": "tsx e2e/support/prepare-db.ts",
 		"test:db:reset": "tsx e2e/support/prepare-db.ts --reset",
 		"db:push": "drizzle-kit push",

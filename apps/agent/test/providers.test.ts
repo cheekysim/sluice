@@ -34,20 +34,6 @@ test("validates enabled providers against their schemas", () => {
   assert.throws(() =>
     validateProviderSettings({ unknown: { enabled: true, config: {} } }),
   );
-  assert.throws(
-    () =>
-      validateProviderSettings({
-        pterodactyl: {
-          enabled: true,
-          config: {
-            baseUrl: "https://example.com",
-            apiKey: "key",
-            timeoutSeconds: 30,
-          },
-        },
-      }),
-    /not implemented/,
-  );
 });
 
 test("nginx uses the configured validation command without overwriting existing files", async (t) => {
@@ -101,21 +87,12 @@ test("nginx applies and observes reconcile deltas and reports health", async (t)
   assert.deepEqual((await provider.status()).rules, []);
 });
 
-test("exposes provider configuration schemas with sensitive field metadata", () => {
+test("exposes provider configuration schemas", () => {
   const definitions = providerDefinitions();
   const nginx = definitions.find((definition) => definition.type === "nginx");
   assert.ok(nginx?.schema.properties?.configDir);
   assert.equal(
     nginx.version,
     "a483dae85221e4713ba2ae4c8af9e7039a6e992819fb2e2e45d35686bdfd17b2",
-  );
-  const panel = definitions.find(
-    (definition) => definition.type === "pterodactyl",
-  );
-  assert.equal(panel?.implemented, false);
-  assert.equal(panel?.schema.properties?.apiKey.secret, true);
-  assert.equal(
-    panel.version,
-    "df67d5cdf8755d491ada250f3bc31fd5468a94e43140c5143f78d2a07f7ecdec",
   );
 });

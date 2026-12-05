@@ -207,7 +207,7 @@ test(
     assert.deepEqual(advertised.providers, providerDefinitions());
     assert.ok(
       advertised.providers.some(
-        (p: { type: string }) => p.type === "pterodactyl",
+        (p: { type: string }) => p.type === "nginx",
       ),
     );
     assert.equal(JSON.stringify(advertised).includes("apiKeyValue"), false);
