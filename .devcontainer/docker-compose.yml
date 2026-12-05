@@ -15,6 +15,7 @@ services:
       NATS_URL: nats://nats:4222
       NATS_TOKEN: ${NATS_TOKEN:-sluice-nats-test-token}
       AGENT_CONFIG_PATH: /workspaces/sluice/apps/agent/config/agent.json
+    shm_size: 1gb
     depends_on:
       db:
         condition: service_healthy
