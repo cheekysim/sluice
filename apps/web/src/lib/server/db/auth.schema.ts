@@ -128,9 +128,11 @@ export const invite = pgTable('invite', {
 	invited_by: text('invited_by').notNull(),
 	created_at: timestamp('created_at').defaultNow().notNull(),
 	expires_at: timestamp('expires_at').notNull(),
+	accepted_at: timestamp('accepted_at'),
 	token: text('token').notNull(),
 	accepted: boolean('accepted').default(false).notNull(),
-	role_id: integer('role_id').references(() => role.id, { onDelete: 'set null' })
+	role_id: integer('role_id').references(() => role.id, { onDelete: 'set null' }),
+	linked_user_id: text('linked_user_id').references(() => user.id, { onDelete: 'cascade' })
 });
 
 // ---------------------------------------------------------------------------
@@ -138,7 +140,7 @@ export const invite = pgTable('invite', {
 // ---------------------------------------------------------------------------
 
 export const authRelations = defineRelationsPart(
-	{ user, session, account, verification, role, permission, rolePermission },
+	{ user, session, account, verification, role, permission, rolePermission, invite },
 	(r) => ({
 		user: {
 			sessions: r.many.session({
@@ -151,6 +153,16 @@ export const authRelations = defineRelationsPart(
 			}),
 			role: r.one.role({
 				from: r.user.roleId,
+				to: r.role.id
+			})
+		},
+		invite: {
+			user: r.one.user({
+				from: r.invite.linked_user_id,
+				to: r.user.id
+			}),
+			role: r.one.role({
+				from: r.invite.role_id,
 				to: r.role.id
 			})
 		},

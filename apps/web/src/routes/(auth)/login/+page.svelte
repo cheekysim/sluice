@@ -21,7 +21,7 @@
 				<div class="flex flex-col gap-6">
 					<div class="grid gap-2">
 						<Label for="email">Email</Label>
-						<Input id="email" name="email" type="email" placeholder="m@example.com" required />
+						<Input id="email" name="email" type="email" placeholder="you@example.com" required />
 					</div>
 					<div class="grid gap-2">
 						<div class="flex items-center">

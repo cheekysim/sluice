@@ -7,7 +7,7 @@ export const authFile = path.resolve(import.meta.dirname, 'e2e/auth.json');
 
 export default defineConfig({
 	webServer: {
-		command: 'pnpm run test:db && pnpm run build && pnpm run preview',
+		command: 'pnpm run test:db:reset && pnpm run build && pnpm run preview',
 		env: testEnv,
 		port: 4173,
 		timeout: 180_000
