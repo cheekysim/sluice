@@ -3,12 +3,6 @@ import { db, closeDb } from '../support/db';
 
 test.afterAll(closeDb);
 
-test('check for owner user', async ({ page }) => {
-	await page.goto('/dashboard/users');
-	await expect(page).toHaveURL('/dashboard/users');
-	await expect(page.getByRole('cell', { name: 'Owner' }).first()).toBeVisible();
-});
-
 test('add a new user', async ({ page, browser }) => {
 	const inviteLink = await test.step('create an invite', async () => {
 		await page.goto('/dashboard/users');

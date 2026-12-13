@@ -32,6 +32,6 @@
 		4222,
 		8222
 	],
-	"postCreateCommand": "pnpm install && pnpm --filter web db:push --force && pnpm --filter web seed",
-	"remoteUser": "root"
+	"postCreateCommand": "pnpm install && pnpm --filter web exec playwright install --with-deps chromium && pnpm --filter web db:push --force && pnpm --filter web seed",
+	"remoteUser": "node"
 }
