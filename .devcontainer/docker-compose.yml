@@ -1,10 +1,16 @@
 services:
   app:
+    image: ghcr.io/cheekysim/sluice-devcontainer:latest
     build:
       context: .
       dockerfile: Dockerfile
+      cache_from:
+        - ghcr.io/cheekysim/sluice-devcontainer:latest
     volumes:
       - ..:/workspaces/sluice:cached
+      - ./.cache/claude:/claude-config
+      - pnpm-store:/pnpm-store
+      - vscode-extensions:/root/.vscode-server/extensions
     command: sleep infinity
     environment:
       DATABASE_URL: postgres://sluice:sluice@db:5432/sluice
@@ -15,6 +21,7 @@ services:
       NATS_URL: nats://nats:4222
       NATS_TOKEN: ${NATS_TOKEN:-sluice-nats-test-token}
       AGENT_CONFIG_PATH: /workspaces/sluice/apps/agent/config/agent.json
+      CLAUDE_CONFIG_DIR: /claude-config
     shm_size: 1gb
     depends_on:
       db:
@@ -58,3 +65,5 @@ services:
 
 volumes:
   postgres-data:
+  pnpm-store:
+  vscode-extensions:
