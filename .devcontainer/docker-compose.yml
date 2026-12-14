@@ -11,7 +11,17 @@ services:
       - ./.cache/claude:/claude-config
       - pnpm-store:/pnpm-store
       - vscode-extensions:/root/.vscode-server/extensions
-    command: sleep infinity
+    # Rootful Docker creates a missing bind-mount directory as root, so hand it to node.
+    # Rootless Docker maps root to a non-zero host UID; leave host ownership alone there.
+    command:
+      - sh
+      - -c
+      - |
+        read -r _ host_uid _ < /proc/self/uid_map
+        if [ "$$host_uid" = 0 ] && ! su node -c 'test -w /claude-config'; then
+          chown node:node /claude-config
+        fi
+        exec sleep infinity
     environment:
       DATABASE_URL: postgres://sluice:sluice@db:5432/sluice
       PGHOST: db
