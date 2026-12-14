@@ -3,13 +3,15 @@ import { db, closeDb } from '../support/db';
 
 test.afterAll(closeDb);
 
+const testUserEmail = `test_${Date.now()}@example.com`;
+
 test('add a new user', async ({ page, browser }) => {
 	const inviteLink = await test.step('create an invite', async () => {
 		await page.goto('/dashboard/users');
 		await expect(page).toHaveURL('/dashboard/users');
 		await page.getByRole('link', { name: 'Create User' }).click();
 		await expect(page).toHaveURL('/dashboard/users/create');
-		await page.getByRole('textbox', { name: 'Email' }).fill('test_user@example.com');
+		await page.getByRole('textbox', { name: 'Email' }).fill(testUserEmail);
 		await page.getByRole('button', { name: 'Create Invite' }).click();
 		await expect(page.getByText('Invite created successfully')).toBeVisible();
 		const inviteLink = await page.getByText(/\/invite\?/).textContent();
@@ -27,11 +29,11 @@ test('add a new user', async ({ page, browser }) => {
 		await guest.goto(inviteLink);
 		await expect(guest).toHaveURL(/\/invite\?token=.*/);
 		await guest.getByRole('textbox', { name: 'Name' }).fill('Test User');
-		await guest.getByRole('textbox', { name: 'Password', exact: true }).fill('TestPassword123!');
-		await guest.getByRole('textbox', { name: 'Confirm Password' }).fill('TestPassword123!');
+		await guest.getByPlaceholder('Enter your password').fill('TestPassword123!');
+		await guest.getByPlaceholder('Confirm your password').fill('TestPassword123!');
 		await guest.getByRole('button', { name: 'Create Account' }).click();
 		await expect(guest).toHaveURL('/dashboard');
-		await expect(guest.getByRole('button', { name: 'test_user@example.com' })).toBeVisible();
+		await expect(guest.getByRole('button', { name: testUserEmail })).toBeVisible();
 	});
 
 	await test.step('check viewer permissions', async () => {
@@ -46,7 +48,7 @@ test('add a new user', async ({ page, browser }) => {
 		await page.goto('/dashboard/users');
 		const newUser = await db.query.user.findFirst({
 			where: {
-				email: 'test_user@example.com'
+				email: testUserEmail
 			},
 			columns: {
 				id: true
@@ -59,5 +61,6 @@ test('add a new user', async ({ page, browser }) => {
 		await page.getByTestId(`user-actions-${id}`).click();
 		await page.getByRole('menuitem', { name: 'Delete User' }).click();
 		await page.getByRole('button', { name: 'Delete' }).click();
+		await expect(page.getByTestId(`user-actions-${id}`)).toHaveCount(0);
 	});
 });
