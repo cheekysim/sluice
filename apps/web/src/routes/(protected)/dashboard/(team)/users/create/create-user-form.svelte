@@ -49,17 +49,15 @@
 		return item ? item.label : '';
 	};
 
-	const roles: { value: string; label: string }[] = page.data.roles.map(
-		(role: { id: string; name: string }) => ({
-			value: role.id,
+	const roles: { value: string; label: string }[] = $derived(
+		page.data.roles.map((role: { id: number; name: string }) => ({
+			value: role.id.toString(),
 			label: titleCase(role.name)
-		})
+		}))
 	);
 
-	const getRoleLabel = (value: string) => {
-		const item = roles.find((item) => item.value === value);
-		return item ? item.label : '';
-	};
+	const getRoleLabel = (value: string) =>
+		roles.find((role) => role.value === value)?.label ?? 'Select a role';
 </script>
 
 <form method="POST" use:enhance>
@@ -111,7 +109,7 @@
 					<Select.Root type="single" name="role" items={roles} bind:value={$formData.role}>
 						<Select.Trigger class="w-full max-w-48" {...props}>
 							<Select.Value>
-								{getRoleLabel($formData.role) ?? 'Select a role'}
+								{getRoleLabel($formData.role)}
 							</Select.Value>
 						</Select.Trigger>
 						<Select.Content>
@@ -126,7 +124,7 @@
 			</Form.Control>
 			<Form.FieldErrors />
 		</Form.Field>
-		<Form.Button>Submit</Form.Button>
+		<Form.Button>Create Invite</Form.Button>
 	</div>
 </form>
 <InviteDialog

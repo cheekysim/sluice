@@ -1,11 +1,27 @@
 services:
   app:
+    image: ghcr.io/cheekysim/sluice-devcontainer:latest
     build:
       context: .
       dockerfile: Dockerfile
+      cache_from:
+        - ghcr.io/cheekysim/sluice-devcontainer:latest
     volumes:
       - ..:/workspaces/sluice:cached
-    command: sleep infinity
+      - ./.cache/claude:/claude-config
+      - pnpm-store:/pnpm-store
+      - vscode-extensions:/root/.vscode-server/extensions
+    # Rootful Docker creates a missing bind-mount directory as root, so hand it to node.
+    # Rootless Docker maps root to a non-zero host UID; leave host ownership alone there.
+    command:
+      - sh
+      - -c
+      - |
+        read -r _ host_uid _ < /proc/self/uid_map
+        if [ "$$host_uid" = 0 ] && ! su node -c 'test -w /claude-config'; then
+          chown node:node /claude-config
+        fi
+        exec sleep infinity
     environment:
       DATABASE_URL: postgres://sluice:sluice@db:5432/sluice
       PGHOST: db
@@ -15,6 +31,8 @@ services:
       NATS_URL: nats://nats:4222
       NATS_TOKEN: ${NATS_TOKEN:-sluice-nats-test-token}
       AGENT_CONFIG_PATH: /workspaces/sluice/apps/agent/config/agent.json
+      CLAUDE_CONFIG_DIR: /claude-config
+    shm_size: 1gb
     depends_on:
       db:
         condition: service_healthy
@@ -57,3 +75,5 @@ services:
 
 volumes:
   postgres-data:
+  pnpm-store:
+  vscode-extensions:

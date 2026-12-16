@@ -28,9 +28,9 @@
 <Dialog.Root bind:open>
 	<Dialog.Content>
 		<Dialog.Header>
-			<Dialog.Title>User Invited</Dialog.Title>
+			<Dialog.Title>Invite created successfully</Dialog.Title>
 			<Dialog.Description
-				>The user has been invited. They must access the link below to accept the invitation.
+				>The invite has been created. The user must access the link below to accept the invitation.
 			</Dialog.Description>
 		</Dialog.Header>
 		<div class="min-w-0 space-y-2">

@@ -22,7 +22,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 				role: defaultRole?.id.toString() ?? ''
 			}
 		}),
-		roles: roles.map(({ id, name }) => ({ id, name }))
+		roles
 	};
 };
 
@@ -67,8 +67,8 @@ export const actions: Actions = {
 
 		const daysValidFor: number = parseInt(form.data.inviteValidFor.split('_')[0], 10);
 
-		// The form submits role IDs, so resolve the selected ID and reject stale or forged values.
 		const foundRole = await event.locals.db.query.role.findFirst({
+			// The chosen role, which may never be owner.
 			where: { id: Number(form.data.role), name: { ne: 'owner' } },
 			columns: { id: true }
 		});
