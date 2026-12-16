@@ -10,7 +10,7 @@ import { requirePermission } from '$lib/server/permissions';
 export const load: PageServerLoad = async ({ locals }) => {
 	await requirePermission(locals, 'users.manage');
 	const roles = await locals.db.query.role.findMany({
-		columns: { name: true, default: true },
+		columns: { id: true, name: true, default: true },
 		where: { name: { ne: 'owner' } }
 	});
 	const defaultRole = roles.find((r) => r.default) ?? roles[0];
@@ -19,7 +19,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			defaults: {
 				email: '',
 				inviteValidFor: '3_day',
-				role: defaultRole?.name ?? ''
+				role: defaultRole?.id.toString() ?? ''
 			}
 		}),
 		roles
@@ -69,7 +69,7 @@ export const actions: Actions = {
 
 		const foundRole = await event.locals.db.query.role.findFirst({
 			// The chosen role, which may never be owner.
-			where: { name: { eq: form.data.role, ne: 'owner' } },
+			where: { id: Number(form.data.role), name: { ne: 'owner' } },
 			columns: { id: true }
 		});
 
